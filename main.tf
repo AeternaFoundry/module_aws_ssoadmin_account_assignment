@@ -8,5 +8,13 @@ resource "aws_ssoadmin_account_assignment" "ssoadmin_account_assignments" {
   target_id          = each.value.target_id
   target_type        = each.value.target_type
   region             = each.value.region
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+    }
+  }
 }
 
